@@ -18,3 +18,8 @@ body.dark .dhikr .delete-btn{background:#452d35;color:#ffd9df;border-color:#7041
 .connection-status.offline{color:#a66a13}
 body.dark .connection-status{color:#9eddb8}
 body.dark .connection-status.offline{color:#f2c879}
+
+[hidden]{display:none!important}
+.top{padding-top:calc(18px + env(safe-area-inset-top))}
+.install-btn{width:100%;margin:0 0 18px}
+.ios-help{margin:0 0 18px;font-size:13px;line-height:1.9}

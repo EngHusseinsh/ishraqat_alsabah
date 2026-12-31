@@ -1,3 +1,4 @@
+const $=s=>document.querySelector(s);
 const data={
 morning:[
 ["أصبحنا وأصبح الملك لله","أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.","مرة واحدة","صحيح مسلم"],
@@ -32,7 +33,6 @@ window.addEventListener('online',updateConnectionStatus);
 window.addEventListener('offline',updateConnectionStatus);
 updateConnectionStatus();
 
-const $=s=>document.querySelector(s);
 const favs=JSON.parse(localStorage.getItem('ishraq-favs')||'[]');
 let myDuas=JSON.parse(localStorage.getItem('ishraq-my-duas')||'[]');
 let count=0, timers=[];
@@ -62,12 +62,25 @@ const defaultSettings={fajrTime:'05:00',dhuhrTime:'12:00',asrTime:'15:00',maghri
 let settings={...defaultSettings,...JSON.parse(localStorage.getItem('ishraq-reminders')||'{}')};
 function loadSettings(){Object.keys(defaultSettings).forEach(k=>{const el=$('#'+k);if(el){if(el.type==='checkbox')el.checked=!!settings[k];else el.value=settings[k]}})}
 function saveSettings(){Object.keys(defaultSettings).forEach(k=>{const el=$('#'+k);if(el)settings[k]=el.type==='checkbox'?el.checked:el.value});localStorage.setItem('ishraq-reminders',JSON.stringify(settings))}
-function notify(title,body){if(!('Notification'in window)||Notification.permission!=='granted')return;if(navigator.serviceWorker?.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'./icon.svg',badge:'./icon.svg',tag:title,renotify:true,data:{url:'./index.html'}})).catch(()=>new Notification(title,{body}))}else new Notification(title,{body})}
+function notify(title,body){if(!('Notification'in window)||Notification.permission!=='granted')return;if(navigator.serviceWorker?.controller){navigator.serviceWorker.ready.then(reg=>reg.showNotification(title,{body,icon:'./icon-192.png',badge:'./badge-96.png',tag:title,renotify:true,data:{url:'./index.html'}})).catch(()=>new Notification(title,{body}))}else new Notification(title,{body})}
 function nextDate(time){const [h,m]=time.split(':').map(Number);const d=new Date();d.setHours(h,m,0,0);if(d<=new Date())d.setDate(d.getDate()+1);return d}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function scheduleOne(label,time,body){if(!time)return;const at=nextDate(time),delay=at-Date.now();const id=setTimeout(()=>{notify(label,body);scheduleOne(label,time,body)},Math.min(delay,2147480000));timers.push(id)}
-function scheduleReminders(){clearTimers();if(settings.prayerAlerts){[['الفجر','fajrTime'],['الظهر','dhuhrTime'],['العصر','asrTime'],['المغرب','maghribTime'],['العشاء','ishaTime']].forEach(([n,k])=>scheduleOne('حان وقت صلاة '+n,settings[k],ayah+'\\n'+dailyDua))}
+function scheduleReminders(){clearTimers();if(settings.prayerAlerts){[['الفجر','fajrTime'],['الظهر','dhuhrTime'],['العصر','asrTime'],['المغرب','maghribTime'],['العشاء','ishaTime']].forEach(([n,k])=>scheduleOne('حان وقت صلاة '+n,settings[k],ayah+'\n'+dailyDua))}
 if(settings.dhikrAlerts){scheduleOne('حان وقت أذكار الصباح',settings.morningTime,'لا تنس أذكار الصباح. '+dailyDua);scheduleOne('حان وقت أذكار المساء',settings.eveningTime,'لا تنس أذكار المساء. '+dailyDua);scheduleOne('أذكار النوم',settings.sleepTime,'اقرأ أذكار النوم واختم يومك بذكر الله. '+dailyDua)}
-if(settings.dailyDuaAlert)scheduleOne('تذكير بالدعاء', '09:00',dailyDua+'\\n'+ayah)}
+if(settings.dailyDuaAlert)scheduleOne('تذكير بالدعاء', '09:00',dailyDua+'\n'+ayah)}
 $('#enableAlerts')?.addEventListener('click',async()=>{saveSettings();if(!('Notification'in window)){ $('#notificationStatus').textContent='هذا المتصفح لا يدعم إشعارات الويب.';return}const permission=await Notification.requestPermission();if(permission!=='granted'){$('#notificationStatus').textContent='لم تسمح بالإشعارات. فعّلها من إعدادات المتصفح أو الهاتف.';return}if('serviceWorker'in navigator){try{await navigator.serviceWorker.register('./sw.js');await navigator.serviceWorker.ready}catch(_){}}scheduleReminders();$('#notificationStatus').textContent='تم تفعيل التنبيهات وحفظ المواعيد. اترك التطبيق مسموحًا له بالعمل في الخلفية.';toast('تم تفعيل التنبيهات')});
 loadSettings();refresh();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').then(()=>scheduleReminders()).catch(()=>{}));
+
+// زر تثبيت التطبيق على الهاتف
+let installEvent=null;
+const installBtn=$('#installBtn');
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const isIos=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+if(isIos&&!isStandalone())installBtn.hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;installBtn.hidden=false});
+window.addEventListener('appinstalled',()=>{installEvent=null;installBtn.hidden=true;toast('تم تثبيت التطبيق')});
+installBtn.addEventListener('click',async()=>{
+  if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;installBtn.hidden=true;return}
+  $('#iosHelp').hidden=!$('#iosHelp').hidden;
+});
