@@ -1,9 +1,13 @@
-const CACHE='ishraq-offline-v7';
+const CACHE='ishraq-offline-v8';
 const ASSETS=[
   './',
   './index.html',
   './style.css',
   './app.js',
+  './adhan.min.js',
+  './core.js',
+  './cities.js',
+  './data.js',
   './manifest.json',
   './icon.svg',
   './fajr-192.png',
@@ -56,6 +60,14 @@ self.addEventListener('fetch', event => {
     const slow = new Promise(resolve => setTimeout(() => resolve(cached), 3000));
     return Promise.race([network.then(r => r.ok ? r : cached).catch(() => cached), slow]);
   })());
+});
+
+self.addEventListener('push', event => {
+  let d = {};
+  try { d = event.data.json(); } catch (_) {}
+  event.waitUntil(self.registration.showNotification(d.title || 'إشراقة الصباح', {
+    body: d.body || 'حان وقت ذكر الله.', tag: d.tag || 'ishraq', icon: './fajr-192.png', badge: './badge-96.png', dir: 'rtl', lang: 'ar', vibrate: [120, 60, 120]
+  }));
 });
 
 self.addEventListener('notificationclick', event => {
