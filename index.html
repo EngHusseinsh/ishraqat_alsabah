@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1676a8"><meta name="description" content="إشراقة الصباح - أذكار وأدعية وورد يومي">
+<link rel="manifest" href="manifest.json"><link rel="stylesheet" href="style.css">
+<title>إشراقة الصباح</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><div class="sun">☀</div><div><h1>إشراقة الصباح</h1><p>صباحك ذكر وطمأنينة</p></div></div>
+  <button id="themeBtn" class="iconbtn" aria-label="تغيير المظهر">☾</button>
+</header>
+<div id="connectionStatus" class="connection-status" role="status" aria-live="polite">● جارٍ فحص الاتصال…</div>
+<main>
+<section id="home" class="page active">
+  <div class="hero"><span class="eyebrow">وردك اليومي</span><h2>ابدأ يومك بذكر الله</h2><p>﴿أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ﴾</p><small>سورة الرعد: ٢٨</small></div>
+  <div class="section-head"><h2>ماذا تحب أن تقرأ؟</h2><span>اختر وابدأ</span></div>
+  <div class="tiles">
+    <button class="tile" data-go="morning"><b>🌅</b><strong>أذكار الصباح</strong><small>ابدأ يومك بالذكر</small></button>
+    <button class="tile" data-go="evening"><b>🌙</b><strong>أذكار المساء</strong><small>اختم يومك بالطمأنينة</small></button>
+    <button class="tile" data-go="duas"><b>🤲</b><strong>الأدعية</strong><small>أدعية مأثورة</small></button>
+    <button class="tile" data-go="myduas"><b>✍️</b><strong>إضافة دعاء</strong><small>احفظ أدعيتك الخاصة</small></button>
+    <button class="tile" data-go="tasbih"><b>📿</b><strong>المسبحة</strong><small>تسبيح واستغفار</small></button>
+    <button class="tile" data-go="quran"><b>📖</b><strong>آية اليوم</strong><small>تدبر وتذكر</small></button>
+    <button class="tile" data-go="favorites"><b>♡</b><strong>المفضلة</strong><small>ما حفظته من الأذكار</small></button>
+  </div>
+  <article class="quote"><span>رسالة اليوم</span><p>لا تستصغر ذكرًا تردده بقلب حاضر؛ فلعل كلمة صادقة تكون سببًا في سكينة قلبك.</p></article>
+  <article class="quote daily-reminder"><span>تذكير دائم – آية من سورة الطلاق</span><p>﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا ۝ وَيَرْزُقْهُ مِنْ حَيْثُ لَا يَحْتَسِبُ ۚ وَمَن يَتَوَكَّلْ عَلَى اللَّهِ فَهُوَ حَسْبُهُ ۚ إِنَّ اللَّهَ بَالِغُ أَمْرِهِ ۚ قَدْ جَعَلَ اللَّهُ لِكُلِّ شَيْءٍ قَدْرًا﴾</p><small>سورة الطلاق: ٢–٣</small></article>
+  <article class="quote daily-reminder"><span>دعاء نحرص على تذكّره</span><p>اللهم ألهمني رشدي، وقني شر نفسي.</p></article>
+  <button class="tile settings-shortcut" data-go="reminders"><b>🔔</b><strong>إعدادات التنبيهات</strong><small>مواعيد الصلاة والأذكار والنوم</small></button>
+</section>
+<section id="morning" class="page"><div class="page-title"><span>🌅</span><div><h2>أذكار الصباح</h2><p>من أذكار الصباح الثابتة</p></div></div><div id="morningList" class="adhkar"></div></section>
+<section id="evening" class="page"><div class="page-title"><span>🌙</span><div><h2>أذكار المساء</h2><p>من أذكار المساء الثابتة</p></div></div><div id="eveningList" class="adhkar"></div></section>
+<section id="duas" class="page"><div class="page-title"><span>🤲</span><div><h2>أدعية مأثورة</h2><p>من القرآن والسنة</p></div></div><div id="duaList" class="adhkar"></div></section>
+<section id="myduas" class="page"><div class="page-title"><span>✍️</span><div><h2>إضافة أدعية</h2><p>احفظ أدعيتك الخاصة على جهازك</p></div></div>
+<form id="duaForm" class="dhikr dua-form"><label for="newDuaTitle">عنوان الدعاء (اختياري)</label><input id="newDuaTitle" maxlength="60" placeholder="مثال: دعاء لأهلي"><label for="newDuaText">نص الدعاء</label><textarea id="newDuaText" rows="5" maxlength="1200" required placeholder="اكتب الدعاء هنا..."></textarea><label for="newDuaNote">مصدر أو ملاحظة (اختياري)</label><input id="newDuaNote" maxlength="100" placeholder="دعاء شخصي أو اسم المصدر"><button class="primary-btn" type="submit">حفظ الدعاء</button></form><div class="section-head"><h2>أدعيتك المحفوظة</h2></div><div id="myDuaList" class="adhkar"></div></section>
+<section id="reminders" class="page"><div class="page-title"><span>🔔</span><div><h2>التنبيهات اليومية</h2><p>اضبط أوقات الصلاة والأذكار كما تناسب مدينتك</p></div></div>
+<div class="dhikr reminder-info"><strong>تنبيه مهم</strong><p>للتنبيه بمواقيت الصلاة بدقة، أدخل مواقيت مدينتك أدناه أو حدّثها يوميًا حسب التقويم المحلي. اسمح بالإشعارات واترك التطبيق مثبتًا. تنبيهات المتصفح قد لا تعمل إذا أُغلق التطبيق تمامًا أو قيّد الهاتف عمله بالخلفية.</p></div>
+<div class="dhikr reminder-form"><h3>مواقيت الصلاة</h3><div class="time-grid"><label>الفجر<input type="time" id="fajrTime" value="05:00"></label><label>الظهر<input type="time" id="dhuhrTime" value="12:00"></label><label>العصر<input type="time" id="asrTime" value="15:00"></label><label>المغرب<input type="time" id="maghribTime" value="18:00"></label><label>العشاء<input type="time" id="ishaTime" value="19:30"></label></div>
+<h3>تنبيهات الأذكار</h3><div class="time-grid"><label>أذكار الصباح<input type="time" id="morningTime" value="07:00"></label><label>أذكار المساء<input type="time" id="eveningTime" value="17:00"></label><label>أذكار النوم<input type="time" id="sleepTime" value="22:00"></label></div>
+<label class="checkline"><input type="checkbox" id="prayerAlerts" checked> تنبيه عند دخول مواقيت الصلاة</label><label class="checkline"><input type="checkbox" id="dhikrAlerts" checked> تنبيه أذكار الصباح والمساء والنوم</label><label class="checkline"><input type="checkbox" id="dailyDuaAlert" checked> تذكير يومي بالدعاء «اللهم ألهمني رشدي وقني شر نفسي»</label><button id="enableAlerts" class="primary-btn" type="button">تفعيل الإشعارات وحفظ المواعيد</button><p id="notificationStatus" class="status-text">لم يتم تفعيل الإشعارات بعد.</p></div>
+</section>
+<section id="tasbih" class="page"><div class="page-title"><span>📿</span><div><h2>المسبحة الإلكترونية</h2><p>اجعل لسانك رطبًا بذكر الله</p></div></div>
+ <div class="counter-card"><label for="dhikrSelect">اختر الذكر</label><select id="dhikrSelect">
+ <optgroup label="أذكار قصيرة"><option>سبحان الله</option><option>الحمد لله</option><option>الله أكبر</option><option>أستغفر الله</option><option>لا إله إلا الله</option></optgroup>
+ <optgroup label="أذكار مختارة">
+  <option>اللهم صل وسلم على نبينا محمد وعلى آله.</option>
+  <option>سبحان الله وبحمده عدد خلقه ورضا نفسه وزنة عرشه ومداد كلماته.</option>
+  <option>سبحان الله والحمد لله ولا إله إلا الله والله أكبر وتبارك الله.</option>
+  <option>سبحان الله والحمد لله ولا إله إلا الله والله أكبر، اللهم اغفر لي، اللهم ارحمني، اللهم ارزقني.</option>
+  <option>اللهم لك الحمد كما ينبغي لجلال وجهك وعظيم سلطانك.</option>
+ </optgroup>
+</select>
+ <div id="counter" class="counter">٠</div><button id="countBtn" class="count-btn">اضغط للتسبيح</button><div class="counter-actions"><button id="resetBtn" class="secondary">تصفير العداد</button><span id="targetText">هدفك: ٣٣</span></div></div>
+</section>
+<section id="quran" class="page"><div class="page-title"><span>📖</span><div><h2>آية اليوم</h2><p>وقفة قصيرة مع كتاب الله</p></div></div><article class="verse"><div class="ornament">✦ آية وتدبر ✦</div><h2>﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا ۝ إِنَّ مَعَ الْعُسْرِ يُسْرًا﴾</h2><p>سورة الشرح: ٥–٦</p><hr><strong>تذكّر</strong><p>تكرار الوعد باليسر يبعث الرجاء؛ فلا تيأس عند الشدة، وأحسن الظن بالله وخذ بالأسباب.</p></article></section>
+<section id="favorites" class="page"><div class="page-title"><span>♡</span><div><h2>المفضلة</h2><p>الأذكار التي حفظتها</p></div></div><div id="favoriteList" class="adhkar"></div></section>
+</main>
+<nav class="nav">
+<button data-go="home" class="selected"><span>⌂</span>الرئيسية</button><button data-go="morning"><span>☀</span>الصباح</button><button data-go="evening"><span>☾</span>المساء</button><button data-go="tasbih"><span>◉</span>المسبحة</button><button data-go="favorites"><span>♡</span>المفضلة</button><button data-go="reminders"><span>🔔</span>التنبيهات</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script src="app.js"></script>
+</body></html>
