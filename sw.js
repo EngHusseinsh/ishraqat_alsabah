@@ -1,4 +1,4 @@
-const CACHE='ishraq-offline-v6';
+const CACHE='ishraq-offline-v7';
 const ASSETS=[
   './',
   './index.html',
@@ -6,11 +6,15 @@ const ASSETS=[
   './app.js',
   './manifest.json',
   './icon.svg',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './badge-96.png'
+  './fajr-192.png',
+  './fajr-512.png',
+  './fajr-maskable-512.png',
+  './fajr-apple-180.png',
+  './badge-96.png',
+  './tajawal-400.woff2',
+  './tajawal-700.woff2',
+  './el-messiri-700.woff2',
+  './amiri-400.woff2'
 ];
 
 self.addEventListener('install', event => {

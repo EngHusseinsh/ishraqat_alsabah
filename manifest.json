@@ -5,25 +5,25 @@
   "description": "أذكار وأدعية وورد يومي",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#f4f9fc",
-  "theme_color": "#1676a8",
+  "background_color": "#3b2f6b",
+  "theme_color": "#3b2f6b",
   "lang": "ar",
   "dir": "rtl",
   "icons": [
     {
-      "src": "icon-192.png",
+      "src": "fajr-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-512.png",
+      "src": "fajr-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icon-maskable-512.png",
+      "src": "fajr-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
